@@ -1,6 +1,12 @@
-# Aveto
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/aveto-lockup-white.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/brand/aveto-lockup-black.svg" />
+    <img alt="Aveto — Agent Verification Environment (AVE)" src="./assets/brand/aveto-lockup-black.svg" width="320" />
+  </picture>
+</p>
 
-**The Open-Source Agent Verification Environment (AVE).**
+<h3 align="center">The Open-Source Agent Verification Environment (AVE)</h3>
 
 > **IDE** helps you write code.  
 > **ADE** orchestrates AI agents to generate 2,000 lines of code in 10 minutes.  
@@ -9,6 +15,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 [![Status](https://img.shields.io/badge/Status-v0.1_In_Active_Development-orange.svg)](./ROADMAP.md)
 [![Stack](https://img.shields.io/badge/Stack-TypeScript_%7C_Playwright_%7C_MCP_%7C_Tree--sitter-3178C6.svg)](./docs/architecture.md)
+[![Development Plan](https://img.shields.io/badge/Plan-Stage_Gate_Roadmap-111111.svg)](./docs/development-plan.md)
 
 ---
 
