@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aveto.ai/schemas/harness.schema.json",
+  "title": "Aveto Repository Verification Harness",
+  "description": "Declarative configuration (harness.yaml) defining sandbox execution, proof collectors, protected paths, and PED merge gates.",
+  "type": "object",
+  "required": ["version", "sandbox", "gates"],
+  "properties": {
+    "version": { "type": "string", "const": "0.1" },
+    "sandbox": {
+      "type": "object",
+      "required": ["driver"],
+      "properties": {
+        "driver": {
+          "type": "string",
+          "enum": ["worktree-docker", "worktree-local", "firecracker", "gvisor"]
+        },
+        "image": { "type": "string" },
+        "networkPolicy": {
+          "type": "string",
+          "enum": ["deny-all", "allowlist", "open"],
+          "default": "deny-all"
+        },
+        "allowedEnv": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "protectedPaths": {
+      "type": "array",
+      "description": "Glob patterns that automatically elevate slice risk to high and require human sign-off.",
+      "items": { "type": "string" }
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "startCommand": { "type": "string" },
+        "baseUrl": { "type": "string", "format": "uri" },
+        "routes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "maxDiffRatio": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "properties": {
+        "antiTestCheating": { "type": "boolean", "default": true },
+        "secretScan": { "type": "boolean", "default": true },
+        "sast": { "type": "boolean", "default": true },
+        "testCommand": { "type": "string" },
+        "typecheckCommand": { "type": "string" },
+        "specVerifier": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "heterogeneousModel": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

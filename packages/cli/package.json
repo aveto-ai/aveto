@@ -1,0 +1,19 @@
+{
+  "name": "@aveto/cli",
+  "version": "0.1.0",
+  "description": "Aveto CLI — Run local AVE verification sandboxes and generate Behavioral Proof Bundles.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "aveto": "./dist/index.js"
+  },
+  "dependencies": {
+    "@aveto/core": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "echo 'CLI tests planned for v0.1'",
+    "clean": "rm -rf dist"
+  }
+}

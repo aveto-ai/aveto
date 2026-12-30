@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aveto.ai/schemas/point-and-fix.schema.json",
+  "title": "Aveto Point-and-Fix Feedback Payload",
+  "description": "High-signal structured feedback compiled from human annotations in Review Studio and pushed back to upstream coding agents via MCP or CLI.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "feedbackId",
+    "bundleId",
+    "createdAt",
+    "targetAgent",
+    "annotations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "feedbackId": { "type": "string" },
+    "bundleId": { "type": "string" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "targetAgent": {
+      "type": "string",
+      "description": "Upstream agent or ADE target (e.g. orca, claude-code, codex, mcp)."
+    },
+    "specExcerpt": {
+      "type": "string",
+      "description": "Relevant section of the original requirement spec."
+    },
+    "promoteToGuardrail": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, instructs @aveto/memory to generate a regression test and AGENTS.md rule after verification."
+    },
+    "annotations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "comment", "severity"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "type": "string", "enum": ["blocker", "major", "minor"] },
+          "comment": {
+            "type": "string",
+            "description": "Concise human feedback describing what is wrong and what is expected."
+          },
+          "sliceId": { "type": "string" },
+          "codeLocation": {
+            "type": "object",
+            "properties": {
+              "file": { "type": "string" },
+              "symbol": { "type": "string" },
+              "startLine": { "type": "integer", "minimum": 1 },
+              "endLine": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "visualContext": {
+            "type": "object",
+            "properties": {
+              "route": { "type": "string" },
+              "screenshotPath": { "type": "string" },
+              "domSelector": { "type": "string" },
+              "bbox": {
+                "type": "object",
+                "required": ["x", "y", "width", "height"],
+                "properties": {
+                  "x": { "type": "number" },
+                  "y": { "type": "number" },
+                  "width": { "type": "number" },
+                  "height": { "type": "number" }
+                }
+              }
+            }
+          },
+          "failureLogs": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

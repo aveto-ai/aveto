@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aveto.ai/schemas/proof-bundle.schema.json",
+  "title": "Aveto Behavioral Proof Bundle",
+  "description": "Machine-verifiable evidence bundle produced by Aveto (AVE) for a candidate agent change.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "bundleId",
+    "createdAt",
+    "repo",
+    "verdict",
+    "slices",
+    "gates",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "bundleId": {
+      "type": "string",
+      "description": "Unique identifier for this verification run."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repo": {
+      "type": "object",
+      "required": ["baseRef", "headRef", "baseSha", "headSha"],
+      "properties": {
+        "name": { "type": "string" },
+        "baseRef": { "type": "string" },
+        "headRef": { "type": "string" },
+        "baseSha": { "type": "string" },
+        "headSha": { "type": "string" },
+        "specRef": {
+          "type": "string",
+          "description": "Link or path to the original task specification."
+        }
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["green", "yellow", "red"],
+      "description": "Overall PED triage verdict: green (safe to 1-click merge), yellow (needs focused review), red (merge locked)."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Concise human-readable summary of the verification outcome."
+    },
+    "slices": {
+      "type": "array",
+      "description": "Deterministic AST + Call Graph semantic diff cards.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "risk", "category", "files"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "risk": { "type": "string", "enum": ["low", "medium", "high"] },
+          "category": {
+            "type": "string",
+            "enum": ["core-logic", "data-schema", "api-contract", "ui-style", "tests", "config", "chore"]
+          },
+          "files": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "symbols": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "impactedCallers": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "linesAdded": { "type": "integer", "minimum": 0 },
+          "linesRemoved": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "description": "Deterministic and adversarial verification gates.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "blocking", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "anti-test-cheating",
+              "unit-tests",
+              "visual-diff",
+              "api-contract",
+              "db-migration",
+              "security-sast",
+              "secret-scan",
+              "protected-path",
+              "spec-verifier"
+            ]
+          },
+          "blocking": { "type": "boolean" },
+          "status": { "type": "string", "enum": ["pass", "warn", "fail", "skipped"] },
+          "message": { "type": "string" },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["severity", "summary"],
+              "properties": {
+                "severity": { "type": "string", "enum": ["info", "warn", "error", "critical"] },
+                "summary": { "type": "string" },
+                "file": { "type": "string" },
+                "line": { "type": "integer", "minimum": 1 },
+                "ruleId": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "visualDiffs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["route", "baseImage", "headImage", "diffRatio"],
+            "properties": {
+              "route": { "type": "string" },
+              "viewport": { "type": "string" },
+              "baseImage": { "type": "string" },
+              "headImage": { "type": "string" },
+              "diffImage": { "type": "string" },
+              "diffRatio": { "type": "number", "minimum": 0, "maximum": 1 },
+              "anomalies": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["label"],
+                  "properties": {
+                    "label": { "type": "string" },
+                    "selector": { "type": "string" },
+                    "bbox": {
+                      "type": "object",
+                      "required": ["x", "y", "width", "height"],
+                      "properties": {
+                        "x": { "type": "number" },
+                        "y": { "type": "number" },
+                        "width": { "type": "number" },
+                        "height": { "type": "number" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "contractDiffs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["endpoint", "breaking"],
+            "properties": {
+              "endpoint": { "type": "string" },
+              "method": { "type": "string" },
+              "breaking": { "type": "boolean" },
+              "summary": { "type": "string" }
+            }
+          }
+        },
+        "telemetry": {
+          "type": "object",
+          "properties": {
+            "testsPassed": { "type": "integer", "minimum": 0 },
+            "testsFailed": { "type": "integer", "minimum": 0 },
+            "testsSkipped": { "type": "integer", "minimum": 0 },
+            "coverageDeltaPct": { "type": "number" },
+            "bundleSizeDeltaBytes": { "type": "integer" },
+            "durationMs": { "type": "integer", "minimum": 0 },
+            "tokensUsed": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "path"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["playwright-trace", "terminal-log", "network-har"] },
+              "path": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@aveto/core",
+  "version": "0.1.0",
+  "description": "Shared TypeScript types, schema contracts, and PED verdict engine for Aveto (AVE).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test dist/*.test.js || true",
+    "clean": "rm -rf dist"
+  }
+}

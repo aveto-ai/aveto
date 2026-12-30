@@ -1,0 +1,25 @@
+version: "0.1"
+
+sandbox:
+  driver: worktree-docker
+  image: node:20-bookworm
+  networkPolicy: deny-all
+  allowedEnv:
+    - CI
+    - NODE_ENV
+
+protectedPaths:
+  - "schemas/**"
+  - "packages/sandbox/**"
+  - "packages/verifier/**"
+  - "AGENTS.md"
+  - "harness.yaml"
+
+gates:
+  antiTestCheating: true
+  secretScan: true
+  sast: true
+  typecheckCommand: "pnpm typecheck"
+  testCommand: "pnpm test"
+  specVerifier:
+    enabled: true

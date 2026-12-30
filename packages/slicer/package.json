@@ -1,0 +1,18 @@
+{
+  "name": "@aveto/slicer",
+  "version": "0.1.0",
+  "description": "Module 1: Tree-sitter AST and Call Graph deterministic semantic diff slicer.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@aveto/core": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "echo \"@aveto/slicer tests planned\"",
+    "clean": "rm -rf dist"
+  }
+}
